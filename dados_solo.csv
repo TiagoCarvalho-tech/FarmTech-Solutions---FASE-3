@@ -1,0 +1,5 @@
+cultura,umidade,ph,N,P,K,irrigacao,modo
+açaí,67.0,6.0,True,True,True,Desligada,manual
+cupuaçu,50.0,5.0,True,True,True,Desligada,manual
+banana,52.0,6.0,True,True,True,Ligada,manual
+mamão,62.0,6.0,True,True,True,Desligada,manual

@@ -1,37 +1,84 @@
-# 🌿 FarmTech Solutions — Projeto FIAP (Fase 1)
+# 🌾 Projeto FarmTech Solutions — Fase 3 (FIAP IA)
 
-Este projeto faz parte da **primeira fase do curso de Inteligência Artificial (IA) da FIAP**.  
-A proposta foi desenvolver um sistema que simula uma empresa fictícia chamada **FarmTech Solutions**, especializada em **serviços voltados ao agronegócio**.
-
----
-
-## 💻 Objetivo do Projeto
-
-Nesta primeira fase, fui responsável por desenvolver um **programa em Python** capaz de realizar o **cadastro e gerenciamento de culturas agrícolas**, com base em dados fornecidos pelo usuário.
+## 🎯 Objetivo
+Simular a coleta e armazenamento de dados de sensores agrícolas em um sistema inteligente de irrigação, utilizando Python para coleta, JSON/CSV para exportação e banco de dados Oracle para persistência e análise.  
 
 ---
 
-## ⚙️ Funcionalidades do Sistema
-
-O sistema foi desenvolvido para:
-
-✅ **Receber dados:**
-- Nome da cultura a ser plantada (ex: açaí, banana, cupuaçu, mamão)
-- Medidas do terreno (largura e comprimento)
-
-✅ **Realizar cálculos:**
-- Área total de plantio (em m² e hectares)
-- Quantidade de insumos necessários por cova:
-  - Esterco curtido: 10 kg
-  - Superfosfato simples: 200 g
-  - Cloreto de potássio: 100 g
-
-✅ **Armazenar e manipular dados:**
-- Os dados cadastrados são salvos em um arquivo `culturas.json`, permitindo a persistência entre execuções.
+## 🧠 Funcionalidades
+- Cadastro, listagem, atualização e exclusão de culturas agrícolas  
+- Coleta de dados automática (simulada por sensores) e manual  
+- Exportação de dados para arquivos JSON e CSV  
+- Gravação dos dados no banco Oracle Cloud via `cx_Oracle`  
+- Consultas SQL no Oracle SQL Developer para análise e exploração  
 
 ---
 
-## 🧭 Menu Principal do Programa
+##  Tecnologias Utilizadas
+- **Python 3**
+- **Bibliotecas:** `json`, `random`, `cx_Oracle`, `os`
+- **Banco de Dados:** Oracle Cloud (SQL Developer)
+- **GitHub** para versionamento e entrega do projeto  
 
-O sistema conta com um menu interativo que permite executar todas as ações principais:
+---
+
+## 🗂️ Estrutura do Projeto
+FarmTech-Solutions-Fase3/
+├── FarmTech.py
+├── dados_solo.json
+├── dados_solo.csv
+├── Relatorio_Fase3_TiagoCarvalho.pdf
+├── prints/
+│ ├── conexao_oracle.png
+│ ├── tabela_dadossensores.png
+│ └── consultas_sql.png
+└── README.md
+
+
+
+---
+
+##  Consultas SQL Realizadas
+```sql
+-- 1. Ver todas as culturas cadastradas
+SELECT * FROM DADOSENSORES;
+
+-- 2. Contar quantas culturas estão com irrigação ligada
+SELECT COUNT(*) AS CULTURAS_IRRIGADAS
+FROM DADOSENSORES
+WHERE IRRIGACAO = 'Ligada';
+
+-- 3. Calcular a média de umidade e pH
+SELECT ROUND(AVG(UMIDADE), 2) AS MEDIA_UMIDADE,
+       ROUND(AVG(PH), 2) AS MEDIA_PH
+FROM DADOSENSORES;
+
+-- 4. Listar culturas com irrigação desligada
+SELECT CULTURA, UMIDADE, PH
+FROM DADOSENSORES
+WHERE IRRIGACAO = 'Desligada';
+
+-- 5. Ordenar as culturas por menor umidade
+SELECT CULTURA, UMIDADE
+FROM DADOSENSORES
+ORDER BY UMIDADE ASC;
+
+
+Conexão bem-sucedida com o banco Oracle
+
+Importação dos dados coletados
+
+Execução das consultas SQL e resultados exibidos
+
+📄 Relatório Completo
+O relatório detalhado com prints e explicações está disponível neste repositório:
+📘 Relatorio_Fase3_TiagoCarvalho.pdf
+
+
+
+👨‍💻 Autor
+Tiago Carvalho
+📚 Curso de Inteligência Artificial — FIAP
+📅 Fase 3 — Projeto FarmTech Solutions
+
 

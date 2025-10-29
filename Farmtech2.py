@@ -4,8 +4,13 @@ import random
 import cx_Oracle
 
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-ARQUIVO = os.path.join(BASE_DIR, "culturas.json")
+
+# BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+# ARQUIVO = os.path.join(BASE_DIR, "culturas.json")
+
+
+ARQUIVO = "/Users/tiagocarvalho/Library/CloudStorage/OneDrive-Pessoal/Projetos_FIAP/culturas.json"
+
 
 culturas = []
 historico = []
