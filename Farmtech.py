@@ -11,7 +11,7 @@
 import json
 import os
 
-# Caminho absoluto da pasta onde o script está
+
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 ARQUIVO = os.path.join(BASE_DIR, "culturas.json")
 
